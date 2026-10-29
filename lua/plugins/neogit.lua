@@ -13,9 +13,9 @@ return {
     },
     cmd = "Neogit",
     opts = {
-      kind = "split",
-      log_view = { kind = "split" },
-      commit_editor = { kind = "split" },
+      kind = "tab",
+      log_view = { kind = "tab" },
+      commit_editor = { kind = "tab" },
     },
   },
 }
