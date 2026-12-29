@@ -3,6 +3,9 @@ return {
   version = "1.*",
   dependencies = { "rafamadriz/friendly-snippets" },
   opts = {
+    snippets = {
+      preset = "mini_snippets",
+    },
     appearance = { nerd_font_variant = "mono" },
     completion = {
       list = { selection = { preselect = false, auto_insert = false } },

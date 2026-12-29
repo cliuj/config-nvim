@@ -3,6 +3,28 @@ return {
     "nvim-mini/mini.nvim",
     version = "*",
     config = function()
+      local gen_loader = require("mini.snippets").gen_loader
+      local tsx = { "javascript/typescript.json", "javascript/react-ts.json" }
+      local shell = { "shell/**/*.json" }
+      require("mini.snippets").setup({
+        snippets = {
+          gen_loader.from_runtime("global.json"),
+          gen_loader.from_lang({
+            lang_patterns = {
+              tsx = tsx,
+              typescriptreact = tsx,
+              bash = shell,
+              sh = shell,
+              dart = { "dart.json", "frameworks/flutter.json" },
+              dockerfile = { "docker/docker_file.json" },
+              yaml = { "kubernetes.json", "yaml.json" },
+            },
+          }),
+        },
+        -- blink uses <Tab> and <S-Tab> for these actions
+        mappings = { expand = "", jump_next = "", jump_prev = "" },
+      })
+
       require("mini.surround").setup()
       require("mini.pairs").setup()
       require("mini.pick").setup({
