@@ -24,6 +24,33 @@ end, { expr = true, desc = "Jump over closing pair" })
 
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 
+-- Toggle one persistent terminal in its own tab
+local term_buf, prev_tab
+vim.keymap.set("n", "<leader>tt", function()
+  if term_buf and vim.api.nvim_get_current_buf() == term_buf then
+    local term_win = vim.api.nvim_get_current_win()
+    if prev_tab and vim.api.nvim_tabpage_is_valid(prev_tab) then
+      vim.api.nvim_set_current_tabpage(prev_tab)
+    end
+    vim.api.nvim_win_hide(term_win)
+    return
+  end
+
+  prev_tab = vim.api.nvim_get_current_tabpage()
+  local valid = term_buf and vim.api.nvim_buf_is_valid(term_buf)
+  local win = valid and vim.fn.win_findbuf(term_buf)[1]
+  if win then
+    vim.api.nvim_set_current_win(win) -- already open in another tab
+  elseif valid then
+    vim.cmd("tab sbuffer " .. term_buf)
+  else
+    vim.cmd("tabnew | terminal")
+    term_buf = vim.api.nvim_get_current_buf()
+    vim.bo[term_buf].buflisted = false
+  end
+  vim.cmd("startinsert")
+end, { desc = "Toggle terminal tab" })
+
 -- Plugin keymaps: each group applies only if lazy.nvim has the plugin
 if helpers.has("neogit") then
   vim.keymap.set("n", "<leader>g", "<Cmd>Neogit<CR>", { desc = "Neogit" })
