@@ -28,6 +28,12 @@ vim.keymap.set("n", "<leader>/", helpers.cmd_if("Pick grep_live"), { noremap = t
 vim.keymap.set("n", "<leader>b", helpers.cmd_if("Pick buffers"), { noremap = true, desc = "Pick buffers" })
 vim.keymap.set("n", "<leader>h", helpers.cmd_if("Pick help"), { noremap = true, desc = "Pick help" })
 
+vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
+vim.keymap.set("n", "<leader>s", "<Cmd>Pick lsp scope='document_symbol'<CR>", { desc = "File symbols" })
+vim.keymap.set("n", "<leader>S", "<Cmd>Pick lsp scope='workspace_symbol_live'<CR>", { desc = "Project symbols" })
+vim.keymap.set("n", "<leader>r", "<Cmd>Pick lsp scope='references'<CR>", { desc = "References" })
+vim.keymap.set("n", "<leader>x", "<Cmd>Pick diagnostic<CR>", { desc = "Project problems" })
+
 vim.keymap.set("n", "<leader>e", function()
   MiniFiles.open()
 end, { noremap = true, desc = "MiniFiles (cwd)" })

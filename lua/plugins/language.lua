@@ -27,6 +27,7 @@ return {
         json = { "prettierd", "prettier", stop_after_first = true },
         jsonc = { "prettierd", "prettier", stop_after_first = true },
         yaml = { lsp_format = "never" },
+        lua = { "stylua" },
       },
       default_format_opts = {
         -- Prefer prettier; only fall back to the LSP when no formatter is found

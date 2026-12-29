@@ -13,6 +13,17 @@ return {
       })
       require("mini.extra").setup()
       require("mini.files").setup()
+      require("mini.diff").setup()
+      require("mini.git").setup()
+      require("mini.statusline").setup()
+      require("mini.clue").setup({
+        triggers = {
+          { mode = { "n", "x" }, keys = "<Leader>" },
+          { mode = { "n", "x" }, keys = "g" },
+          { mode = "n", keys = "[" },
+          { mode = "n", keys = "]" },
+        },
+      })
 
       vim.api.nvim_create_user_command("Colo", function()
         MiniExtra.pickers.colorschemes()

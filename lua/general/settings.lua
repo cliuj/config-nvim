@@ -17,9 +17,9 @@ opt.relativenumber = false
 
 -- Cursor
 opt.cursorline = true
-opt.guicursor =
-  "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor,t:block-blinkon500-blinkoff500-TermCursor"
---opt.guicursor = "a:block-Cursor,t:block-blinkon500-blinkoff500-TermCursor"
+--opt.guicursor =
+--  "n-v-c-sm:block-Cursor,i-ci-ve:ver25-Cursor,r-cr-o:hor20-Cursor,t:block-blinkon500-blinkoff500-TermCursor"
+opt.guicursor = "a:block-Cursor,t:block-blinkon500-blinkoff500-TermCursor"
 
 -- Enable undo file
 opt.undofile = true
