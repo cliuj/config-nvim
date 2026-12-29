@@ -22,24 +22,47 @@ vim.keymap.set("i", "<C-'>", function()
   return ""
 end, { expr = true, desc = "Jump over closing pair" })
 
-vim.keymap.set("n", "<leader>g", helpers.cmd_if("Neogit"), { noremap = true, desc = "Neogit" })
-vim.keymap.set("n", "<leader>f", helpers.cmd_if("Pick files"), { noremap = true, desc = "Pick files" })
-vim.keymap.set("n", "<leader>/", helpers.cmd_if("Pick grep_live"), { noremap = true, desc = "Pick grep_live" })
-vim.keymap.set("n", "<leader>b", helpers.cmd_if("Pick buffers"), { noremap = true, desc = "Pick buffers" })
-vim.keymap.set("n", "<leader>h", helpers.cmd_if("Pick help"), { noremap = true, desc = "Pick help" })
-
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
-vim.keymap.set("n", "<leader>s", "<Cmd>Pick lsp scope='document_symbol'<CR>", { desc = "File symbols" })
-vim.keymap.set("n", "<leader>S", "<Cmd>Pick lsp scope='workspace_symbol_live'<CR>", { desc = "Project symbols" })
-vim.keymap.set("n", "<leader>r", "<Cmd>Pick lsp scope='references'<CR>", { desc = "References" })
-vim.keymap.set("n", "<leader>x", "<Cmd>Pick diagnostic<CR>", { desc = "Project problems" })
 
-vim.keymap.set("n", "<leader>e", function()
-  MiniFiles.open()
-end, { noremap = true, desc = "MiniFiles (cwd)" })
-vim.keymap.set("n", "<leader>E", function()
-  MiniFiles.open(vim.api.nvim_buf_get_name(0))
-end, { noremap = true, desc = "MiniFiles (current file)" })
+-- Plugin keymaps: each group applies only if lazy.nvim has the plugin
+if helpers.has("neogit") then
+  vim.keymap.set("n", "<leader>g", "<Cmd>Neogit<CR>", { desc = "Neogit" })
+end
+
+if helpers.has("conform.nvim") then
+  vim.keymap.set({ "n", "x" }, "<leader>cf", function()
+    require("conform").format({ async = true })
+  end, { desc = "Format buffer/selection" })
+end
+
+if helpers.has("mini.nvim") then
+  -- mini.pick
+  vim.keymap.set("n", "<leader>f", "<Cmd>Pick files<CR>", { desc = "Pick files" })
+  vim.keymap.set("n", "<leader>/", "<Cmd>Pick grep_live<CR>", { desc = "Pick grep_live" })
+  vim.keymap.set("n", "<leader>b", "<Cmd>Pick buffers<CR>", { desc = "Pick buffers" })
+  vim.keymap.set("n", "<leader>h", "<Cmd>Pick help<CR>", { desc = "Pick help" })
+  vim.keymap.set("n", "<leader>x", "<Cmd>Pick diagnostic<CR>", { desc = "Project problems" })
+
+  -- mini.extra LSP pickers
+  -- Call Lua directly: `:Pick lsp scope=...` raises E79 when 'shell' is fish
+  vim.keymap.set("n", "<leader>s", function()
+    MiniExtra.pickers.lsp({ scope = "document_symbol" })
+  end, { desc = "File symbols" })
+  vim.keymap.set("n", "<leader>S", function()
+    MiniExtra.pickers.lsp({ scope = "workspace_symbol_live" })
+  end, { desc = "Project symbols" })
+  vim.keymap.set("n", "<leader>r", function()
+    MiniExtra.pickers.lsp({ scope = "references" })
+  end, { desc = "References" })
+
+  -- mini.files
+  vim.keymap.set("n", "<leader>e", function()
+    MiniFiles.open()
+  end, { desc = "MiniFiles (cwd)" })
+  vim.keymap.set("n", "<leader>E", function()
+    MiniFiles.open(vim.api.nvim_buf_get_name(0))
+  end, { desc = "MiniFiles (current file)" })
+end
 
 vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { noremap = true, desc = "Diagnostic float" })
 
