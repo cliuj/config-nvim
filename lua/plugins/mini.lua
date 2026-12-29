@@ -55,15 +55,29 @@ return {
         autowrite = true,
       })
 
+      -- Save to the session that was loaded, or else to the project where
+      -- Neovim started. Other projects opened later do not change this.
+      local start_dir = vim.fn.getcwd()
       vim.api.nvim_create_autocmd("VimLeavePre", {
         callback = function()
-          -- Only save sessions at the root of a git repo
-          if not vim.uv.fs_stat(vim.fn.getcwd() .. "/.git") then
-            return
+          if vim.v.this_session == "" then
+            -- Only create sessions at the root of this git repo
+            if not vim.uv.fs_stat(start_dir .. "/.git") then
+              return
+            end
+            vim.v.this_session = start_dir .. "/Session.vim"
           end
+
+          -- Keep the project as the session's cwd, even after :cd
+          local session = vim.v.this_session
+          local dir = vim.fs.dirname(session)
+          if vim.fs.basename(session) == "Session.vim" and vim.fn.getcwd(-1, -1) ~= dir then
+            vim.cmd.cd(vim.fn.fnameescape(dir))
+          end
+
           for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
             if buf.name ~= "" then
-              MiniSessions.write("Session.vim")
+              MiniSessions.write()
               return
             end
           end

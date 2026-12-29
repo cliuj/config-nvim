@@ -62,6 +62,12 @@ if helpers.has("conform.nvim") then
   end, { desc = "Format buffer/selection" })
 end
 
+if helpers.has("snacks.nvim") then
+  vim.keymap.set("n", "<leader>p", function()
+    Snacks.picker.projects()
+  end, { desc = "Switch project" })
+end
+
 if helpers.has("mini.nvim") then
   -- mini.pick
   vim.keymap.set("n", "<leader>f", "<Cmd>Pick files<CR>", { desc = "Pick files" })

@@ -31,6 +31,7 @@ only if lazy.nvim has the plugin. Update this file when you change them.
 
 | Key | Mode | Action |
 |-----|------|--------|
+| `<leader>p` | n | Switch project (current tab), then find files |
 | `<leader>f` | n | Find files |
 | `<leader>/` | n | Search text in the project |
 | `<leader>b` | n | Open buffers |
