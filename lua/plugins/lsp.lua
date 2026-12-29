@@ -1,5 +1,14 @@
 return {
   {
+    "folke/lazydev.nvim",
+    ft = "lua",
+    opts = {
+      library = {
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+      },
+    },
+  },
+  {
     "mason-org/mason.nvim",
     opts = {
       ui = {
@@ -18,7 +27,8 @@ return {
     },
     opts = {
       ensure_installed = { 'lua_ls' },
-      automatic_enable = true,
+      -- typescript-tools.nvim and rustaceanvim start their own servers
+      automatic_enable = { exclude = { "ts_ls", "rust_analyzer" } },
     },
   },
   {
@@ -26,16 +36,12 @@ return {
     dependencies = { "saghen/blink.cmp" },
     config = function()
       vim.lsp.config("*", {
-        capabilities = require("blink.cmp").get_lsp_capabilities({
-          textDocument = {
-            completion = {
-              completionItem = {
-                snippetSupport = false,
-              },
-            },
-          },
-        }),
+        capabilities = require("blink.cmp").get_lsp_capabilities(),
       })
+      if vim.fn.executable("clangd") == 1 then
+        vim.lsp.enable("clangd")
+      end
+
       if vim.fn.executable("dart") == 1 then
         vim.lsp.enable('dartls')
       end

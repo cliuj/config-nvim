@@ -26,7 +26,7 @@ return {
         html = { "prettierd", "prettier", stop_after_first = true },
         json = { "prettierd", "prettier", stop_after_first = true },
         jsonc = { "prettierd", "prettier", stop_after_first = true },
-        yaml = { "prettierd", "prettier", stop_after_first = true },
+        yaml = { lsp_format = "never" },
       },
       default_format_opts = {
         -- Prefer prettier; only fall back to the LSP when no formatter is found

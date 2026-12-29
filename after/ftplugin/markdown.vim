@@ -1,5 +1,6 @@
 setlocal tabstop=2
 setlocal shiftwidth=2
+setlocal linebreak wrap
 
 " Disable blink's super-tab in markdown; defer to mkdnflow for table cells,
 " fall back to inserting a tab character otherwise.

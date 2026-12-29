@@ -24,7 +24,10 @@ opt.guicursor =
 -- Enable undo file
 opt.undofile = true
 
--- Indentation
+-- Indentation (global defaults; after/ftplugin/*.vim override with setlocal)
+opt.tabstop = 4
+opt.shiftwidth = 4
+opt.softtabstop = -1 -- follow shiftwidth, so ftplugin values apply too
 opt.expandtab = true
 opt.smarttab = true
 opt.autoindent = true
@@ -58,7 +61,7 @@ opt.colorcolumn = "80"
 
 opt.hidden = true
 
-opt.conceallevel = 2
+--opt.conceallevel = 2
 
 -- Folds
 opt.foldcolumn = "auto"

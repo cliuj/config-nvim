@@ -17,10 +17,10 @@ return {
       -- "original" | "soft" | "muted" | "meadow"
       variant = "soft",
     },
-    config = function(_, opts)
-      require("midnight-meadow").setup(opts)
-      vim.cmd.colorscheme("midnight-meadow")
-    end,
+    --config = function(_, opts)
+    --  require("midnight-meadow").setup(opts)
+    --  vim.cmd.colorscheme("midnight-meadow")
+    --end,
   },
   {
     "Aejkatappaja/sora",
@@ -76,5 +76,21 @@ return {
   {
     "mofiqul/vscode.nvim",
     priority = 1000,
+  },
+  {
+    "Senal-D-A-Gunaratna/matugen.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      palette_path = "~/.cache/matugen/nvim-colors.json",
+      load_theme = true,
+      -- custom_templates = "~/.config/nvim/matugen-templates",
+    },
+    {
+      "nordtheme/vim",
+      name = "nord-vim",
+      lazy = false,
+      priority = 1000,
+    },
   },
 }
