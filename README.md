@@ -28,7 +28,8 @@ Personal Neovim configuration using [lazy.nvim](https://github.com/folke/lazy.nv
 │   │   └── aliases.lua      # Custom commands
 │   └── plugins/
 │       ├── colorscheme.lua  # Colorscheme
-│       ├── cmp.lua          # Completion (blink.cmp, LuaSnip)
+│       ├── blink.lua        # Completion (blink.cmp)
+│       ├── mini.lua         # mini.nvim modules (snippets, pick, files, etc.)
 │       ├── lsp.lua          # LSP, formatting, linting
 │       ├── ui.lua           # UI plugins (telescope, neo-tree, etc.)
 │       ├── statusline.lua   # Lualine configuration
@@ -105,9 +106,10 @@ Personal Neovim configuration using [lazy.nvim](https://github.com/folke/lazy.nv
 
 | Key | Mode | Action |
 |-----|------|--------|
-| `<CR>` | i | Accept completion |
-| `<Tab>` | i | Next item / snippet jump forward |
-| `<S-Tab>` | i | Previous item / snippet jump backward |
+| `<CR>` | i | Accept the selected item |
+| `<Tab>` | i | Accept the first or selected item / next snippet field |
+| `<S-Tab>` | i | Previous snippet field |
+| `<C-c>` | i | Stop the snippet session |
 | `<C-Space>` | i | Trigger completion |
 | `<C-e>` | i | Cancel completion |
 | `<C-b>` | i | Scroll docs up |
@@ -169,8 +171,16 @@ Personal Neovim configuration using [lazy.nvim](https://github.com/folke/lazy.nv
 |--------|-------------|
 | [blink.cmp](https://github.com/saghen/blink.cmp) | Fast completion with Rust fuzzy matcher |
 | [blink-cmp-git](https://github.com/Kaiser-Yang/blink-cmp-git) | Git completions (#issues, :commits, @mentions) |
-| [LuaSnip](https://github.com/L3MON4D3/LuaSnip) | Snippet engine |
+| [mini.snippets](https://github.com/nvim-mini/mini.nvim) | Snippet engine (part of mini.nvim) |
 | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Snippet collection |
+
+mini.snippets loads a snippet file automatically if its file or directory name matches the
+Neovim language name. For other files, add an entry to `lang_patterns` in `lua/plugins/mini.lua`.
+Run this command to see how many snippets are available in the current buffer:
+
+```vim
+:=#MiniSnippets.expand({ match = false, insert = false })
+```
 
 ### LSP & Language Support
 
